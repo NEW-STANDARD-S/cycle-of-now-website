@@ -1,0 +1,25 @@
+{
+  "status": "draft",
+  "order": 1,
+  "title": "Build phase",
+  "definition": "[Placeholder: 40–60 word answer-first definition. Start with the answer: \"The build phase is …\". This text is also the meta description and the DefinedTerm description.]",
+  "author": "",
+  "reviewed": "",
+  "takeaways": [
+    "[Placeholder takeaway 1]",
+    "[Placeholder takeaway 2]",
+    "[Placeholder takeaway 3]"
+  ],
+  "sections": [
+    {
+      "heading": "[Placeholder question-style heading, e.g. When does the build phase start?]",
+      "body": [
+        "[Placeholder paragraph. Plain text becomes a paragraph; a string that starts with < is used as HTML, e.g. a <ul>.]"
+      ]
+    }
+  ],
+  "faq": [
+    { "question": "[Placeholder question?]", "answer": "[Placeholder answer.]" }
+  ],
+  "related": []
+}

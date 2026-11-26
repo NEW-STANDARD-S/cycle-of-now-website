@@ -1,0 +1,12 @@
+{
+  "name": "CYCLE OF NOW",
+  "url": "https://example.com",
+  "description": "CYCLE OF NOW is an app and a store that help you understand your cycle, so you can plan your life around how you actually feel. Coming soon.",
+  "sameAs": ["https://www.instagram.com/thecycleofnow/"],
+  "handbook": {
+    "slug": "cycle-handbook",
+    "title": "Cycle Handbook",
+    "description": "[Placeholder: one or two sentences on what the Cycle Handbook covers and who it is for.]",
+    "cta": { "label": "Join the waiting list", "url": "/#waitlist" }
+  }
+}
