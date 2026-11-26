@@ -177,6 +177,7 @@ svg, canvas { display: block; }
 .waitlist__button:disabled { opacity: .6; cursor: default; }
 .waitlist__arrow { transition: transform .15s cubic-bezier(.4, 0, .2, 1); }
 .waitlist__button:hover .waitlist__arrow { transform: translateX(.125rem); }
+.waitlist__trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .waitlist__error {
   padding: .5rem .75rem .375rem;
   text-align: left; font-size: .75rem; line-height: 1rem; color: var(--error);

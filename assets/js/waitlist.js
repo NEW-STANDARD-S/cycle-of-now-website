@@ -8,13 +8,18 @@
   var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   /*
-   * Sends the sign-up. Replace this demo with the real call once the endpoint exists:
-   * a small server-side function that adds the contact to Brevo and Attio
-   * (API keys must stay on the server). Resolve on success, throw on failure.
+   * Sends the sign-up to api/subscribe.php, which passes it to Attio (and Brevo once set up).
+   * Resolves on success, rejects on failure.
    */
-  function subscribe(email) {
-    return new Promise(function (resolve) { setTimeout(resolve, 700); }).then(function () {
-      console.info('[waitlist] demo signup', { email: email });
+  function subscribe(email, honeypot) {
+    return fetch('/api/subscribe.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ email: email, website: honeypot })
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (body) {
+        if (!res.ok || !body.ok) throw new Error(body.error || 'HTTP ' + res.status);
+      });
     });
   }
 
@@ -51,7 +56,8 @@
       var email = input.value.trim();
       if (!EMAIL.test(email)) { set('error', 'Please enter a valid email address.'); return; }
       set('joining');
-      subscribe(email).then(
+      var trap = form.querySelector('input[name="website"]');
+      subscribe(email, trap ? trap.value : '').then(
         function () { set('done'); },
         function () { set('error', 'Something went wrong. Please try again.'); }
       );

@@ -5,8 +5,8 @@ Coming-soon landing page for CYCLE OF NOW: plain HTML, CSS and vanilla JS. No fr
 ## Run locally
 
 ```sh
-python3 -m http.server 8000
-# open http://localhost:8000
+php -S 127.0.0.1:8000
+# open http://127.0.0.1:8000  (the form needs PHP; python3 -m http.server works for the rest)
 ```
 
 ## Layout
@@ -15,6 +15,8 @@ python3 -m http.server 8000
 index.html                 landing page
 privacy.html               privacy policy (placeholder)
 assets/css/style.css       all styles (tokens at the top)
+api/subscribe.php          sign-up endpoint: Attio (and Brevo once set up)
+.env.example               settings for the endpoint (real .env lives outside public_html)
 assets/js/cycle.js         shader background, phase bar, logo rotation, accent colour
 assets/js/waitlist.js      waiting-list form states; submit goes through one adapter
 assets/fonts/              Marguerite (regular, medium), HAL Timezone
@@ -22,6 +24,15 @@ cycle-handbook/            GEO handbook (generated, see below)
 content/handbook/          handbook content (JSON, edited by hand)
 tools/build-handbook.mjs   writes cycle-handbook/ and sitemap.xml from content/
 ```
+
+## Hosting and waiting list
+
+Hostinger pulls `main` from GitHub and puts it live automatically. `.htaccess` hides repo-only files.
+
+`api/subscribe.php` reads its settings from `.env` (see `.env.example`). On Hostinger the file goes one
+level **above** `public_html` (e.g. `~/domains/<domain>/.env`), so it is never deployed or served.
+Errors are written to the PHP error log without the email address. Locally, run
+`php -S 127.0.0.1:8000` with a `.env` in the project root.
 
 ## Handbook
 
@@ -38,8 +49,7 @@ built with `noindex` and left out of the hub, the JSON-LD and the sitemap.
 
 ## Open points
 
-- Waiting list: Attio + Brevo. Needs a small server-side endpoint (API keys can't live in the page),
-  so it waits for the hosting decision. The form currently uses a demo adapter in `assets/js/waitlist.js`.
+- Brevo is not set up yet; the endpoint skips it until `BREVO_API_KEY` is set.
 - Webfont licences for Marguerite and HAL Timezone: check before going public.
 - Site URL in `content/site.json` is a placeholder until the domain is set.
 - Privacy policy text.
