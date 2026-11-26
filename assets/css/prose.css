@@ -1,0 +1,69 @@
+/* CYCLE OF NOW — text pages (privacy, handbook). Loads after style.css. */
+
+.page {
+  display: flex; flex-direction: column; gap: 3rem;
+  min-height: 100%;
+  max-width: 44rem; margin-inline: auto;
+  padding: var(--edge) 1.5rem;
+}
+.page__header, .page__footer {
+  display: flex; justify-content: space-between; gap: 1rem;
+  font-family: var(--font-medium); font-size: 11px; line-height: 1; text-transform: uppercase; letter-spacing: .025em;
+}
+.page__footer { margin-top: auto; padding-top: 2rem; color: rgb(250 250 250 / .6); }
+.page__header a:hover, .page__footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.crumbs { display: flex; flex-wrap: wrap; gap: .4em; list-style: none; font-size: .8125rem; color: rgb(250 250 250 / .6); }
+.crumbs a { text-decoration: underline; text-underline-offset: 2px; }
+.crumbs a:hover { color: var(--off-white); }
+.crumbs li + li::before { content: "/"; margin-right: .4em; }
+
+.prose { font-family: var(--font-sans); font-size: 1rem; line-height: 1.6; color: rgb(250 250 250 / .88); }
+.prose > * + * { margin-top: 1.25rem; }
+.prose h1, .prose h2, .prose h3 { font-family: var(--font-serif); font-weight: 400; color: var(--off-white); letter-spacing: -.02em; }
+.prose h1 { font-size: 2.25rem; line-height: 1.05; }
+.prose h2 { margin-top: 2.5rem; font-size: 1.5rem; line-height: 1.15; }
+.prose h3 { font-size: 1.125rem; line-height: 1.25; }
+.prose a { color: var(--off-white); text-decoration: underline; text-underline-offset: 2px; }
+.prose ul, .prose ol { padding-left: 1.25rem; }
+.prose li + li { margin-top: .375rem; }
+@media (min-width: 48rem) {
+  .prose h1 { font-size: 2.6rem; }
+}
+
+.meta { font-size: .8125rem; color: rgb(250 250 250 / .6); }
+.lead { font-family: var(--font-serif); font-size: 1.375rem; line-height: 1.3; color: var(--off-white); }
+.draft-note {
+  padding: .75rem 1rem; border: 1px dashed rgb(250 250 250 / .4); border-radius: .375rem;
+  font-size: .8125rem; color: rgb(250 250 250 / .7);
+}
+
+.box { padding-top: 1rem; border-top: 1px solid rgb(250 250 250 / .25); }
+.box__label { font-family: var(--font-medium); font-size: 11px; text-transform: uppercase; letter-spacing: .025em; color: rgb(250 250 250 / .7); }
+
+.faq details { border-bottom: 1px solid rgb(250 250 250 / .25); }
+.faq summary { display: flex; justify-content: space-between; gap: 1rem; padding: .875rem 0; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-family: var(--font-serif); }
+.faq details[open] summary::after { content: "–"; }
+.faq summary h3 { margin: 0; }
+.faq details > div { padding-bottom: 1rem; }
+
+.links { display: grid; gap: .5rem; list-style: none; padding-left: 0 !important; }
+@media (min-width: 40rem) {
+  .links { grid-template-columns: 1fr 1fr; }
+}
+.links a {
+  display: block; padding: .75rem 1rem; border: 1px solid rgb(250 250 250 / .3); border-radius: .375rem;
+  text-decoration: none; transition: border-color .15s, background-color .15s;
+}
+.links a:hover { border-color: var(--off-white); background: rgb(250 250 250 / .06); }
+.links li + li { margin-top: 0; }
+
+.cta {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .625rem 1rem; border-radius: 6px;
+  background: var(--off-white); color: var(--aubergine) !important; text-decoration: none !important;
+  font-family: var(--font-medium); font-size: 11px; text-transform: uppercase; letter-spacing: .025em;
+}
+.cta:hover { background: #fff; }
