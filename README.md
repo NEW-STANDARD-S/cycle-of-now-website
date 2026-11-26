@@ -15,7 +15,7 @@ python3 -m http.server 8000
 index.html                 landing page
 privacy.html               privacy policy (placeholder)
 assets/css/style.css       all styles (tokens at the top)
-assets/js/cycle.js         shader background, phase bar, logo rotation, UI Color switch
+assets/js/cycle.js         shader background, phase bar, logo rotation, accent colour
 assets/js/waitlist.js      waiting-list form states; submit goes through one adapter
 assets/fonts/              Marguerite (regular, medium), HAL Timezone
 cycle-handbook/            GEO handbook (generated, see below)
