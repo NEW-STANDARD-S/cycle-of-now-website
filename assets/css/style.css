@@ -186,7 +186,7 @@ svg, canvas { display: block; }
 .waitlist__kicker { font-family: var(--font-medium); font-size: 11px; text-transform: uppercase; letter-spacing: .025em; }
 .waitlist__thanks { margin-top: .375rem; font-size: 1rem; line-height: 1.375; }
 
-/* Consent line + UI Color switch */
+/* Consent line */
 .consent {
   position: absolute; z-index: 20;
   left: var(--edge); right: var(--edge); bottom: calc(var(--edge) + 1.5rem);
@@ -197,25 +197,6 @@ svg, canvas { display: block; }
 @media (min-width: 48rem) {
   .consent { left: 25%; right: 25%; bottom: var(--edge); line-height: 1; }
 }
-.consent__switch { display: inline-block; margin-left: .75rem; }
-.switch {
-  display: inline-flex; align-items: center; gap: .375rem; vertical-align: middle;
-  color: rgb(250 250 250 / .5); transition: color .15s;
-}
-.switch:hover, .switch:focus-visible { color: var(--off-white); }
-.switch:focus { outline: none; }
-.switch__track {
-  position: relative; display: inline-block; width: 22px; height: .75rem;
-  border: 1px solid currentColor; border-radius: 999px; transition: background-color .15s;
-}
-.switch[aria-checked="true"] .switch__track { background: rgb(250 250 250 / .25); }
-.switch__knob {
-  position: absolute; top: 50%; left: 2px; width: 6px; height: 6px;
-  border-radius: 999px; background: currentColor; transform: translateY(-50%);
-  transition: left .3s var(--ease-spring);
-}
-.switch[aria-checked="true"] .switch__knob { left: 12px; }
-
 /* Corners */
 .corner {
   position: absolute; z-index: 20; bottom: var(--edge);

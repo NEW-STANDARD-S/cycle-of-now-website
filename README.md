@@ -15,10 +15,10 @@ php -S 127.0.0.1:8000
 index.html                 landing page
 privacy.html               privacy policy (placeholder)
 assets/css/style.css       all styles (tokens at the top)
-assets/js/cycle.js         shader background, phase bar, logo rotation, UI Color switch
-assets/js/waitlist.js      waiting-list form states; posts to api/subscribe.php
 api/subscribe.php          sign-up endpoint: Attio (and Brevo once set up)
 .env.example               settings for the endpoint (real .env lives outside public_html)
+assets/js/cycle.js         shader background, phase bar, logo rotation, accent colour
+assets/js/waitlist.js      waiting-list form states; submit goes through one adapter
 assets/fonts/              Marguerite (regular, medium), HAL Timezone
 cycle-handbook/            GEO handbook (generated, see below)
 content/handbook/          handbook content (JSON, edited by hand)

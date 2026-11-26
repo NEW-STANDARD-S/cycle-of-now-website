@@ -1,7 +1,8 @@
 /*
  * CYCLE OF NOW — cycle background.
  * A WebGL band pattern runs through one 28-day cycle every 12 seconds.
- * Drives the phase bar, the logo rotation and the accent colour (UI Color switch).
+ * Drives the phase bar, the logo rotation and the accent colour: the active phase
+ * segment and the logo take the live accent the pattern is drawn with.
  */
 (function () {
   'use strict';
@@ -164,18 +165,15 @@
     var names = Array.prototype.slice.call(document.querySelectorAll('.phases__name'));
     var logo = document.querySelector('.hero__mark');
     var mark = document.querySelector('.mark');
-    var toggle = document.querySelector('.switch');
     if (!canvas) return;
 
-    var colour = true;      // UI Color switch
     var turns = 0;          // logo quarter turns, one per phase change
     var seenFirst = false;
     var lastPhase = null;
     var lastIndex = -1;
-    var lastAccent = null;
 
     function paintChrome(index, progress, accent) {
-      var tint = colour && accent ? rgb(accent) : '';
+      var tint = accent ? rgb(accent) : '';
       fills.forEach(function (el, i) {
         var s = i < index ? 1 : i === index ? Math.min(1, Math.max(0, progress)) : 0;
         el.style.transform = 'scaleX(' + s + ')';
@@ -194,14 +192,6 @@
       if (mark) mark.style.transform = 'rotate(' + turns * 90 + 'deg)';
     }
 
-    if (toggle) {
-      toggle.addEventListener('click', function () {
-        colour = !colour;
-        toggle.setAttribute('aria-checked', String(colour));
-        if (lastAccent) paintChrome(lastIndex, currentProgress, lastAccent);
-      });
-    }
-
     var ctx = null;
     try { ctx = createGL(canvas); } catch (e) { console.warn('Pattern shader unavailable:', e); }
     if (!ctx) { canvas.parentNode.style.background = COLORS.plum; return; }
@@ -209,7 +199,7 @@
     var gl = ctx.gl, U = ctx.U;
     var plum = hexToRgb(COLORS.plum).map(function (v) { return v / 255; });
     var speed = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? .35 : 1;
-    var day = 0, lastTime = 0, currentProgress = 0;
+    var day = 0, lastTime = 0;
 
     function resize() {
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -242,9 +232,8 @@
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
       var phase = phaseAt(day);
-      currentProgress = (wrap(day) - phase.start) / (phase.end - phase.start);
-      lastAccent = st.accent;
-      paintChrome(PHASES.indexOf(phase), currentProgress, st.accent);
+      var progress = (wrap(day) - phase.start) / (phase.end - phase.start);
+      paintChrome(PHASES.indexOf(phase), progress, st.accent);
       if (phase.id !== lastPhase) { lastPhase = phase.id; onPhase(); }
     }
 
