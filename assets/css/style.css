@@ -122,11 +122,10 @@ svg, canvas { display: block; }
   text-align: center;
 }
 .hero__mark { width: 2.5rem; margin-bottom: .25rem; color: var(--off-white); }
-/* own compositor layer: the turn runs smoothly even while the pattern keeps the main thread busy */
-.mark { display: block; width: 100%; height: auto; transform: rotate(0deg); will-change: transform; backface-visibility: hidden; transition: transform 1.1s var(--ease-spring); }
-@media (prefers-reduced-motion: reduce) {
-  .mark { transition-duration: 0s; }
-}
+/* The turn runs on an HTML wrapper with its own compositor layer, animated from cycle.js with
+   curves inside 0–1, so Safari (Core Animation) can run it off the main thread too. */
+.mark-turn { display: block; will-change: transform; backface-visibility: hidden; }
+.mark { display: block; width: 100%; height: auto; }
 .hero__copy { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
 .hero__headline { font-size: 1.65rem; line-height: 1.05; letter-spacing: -.025em; }
 .hero__intro { max-width: 24rem; font-size: .875rem; line-height: 1.375; color: rgb(250 250 250 / .8); }

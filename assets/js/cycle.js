@@ -162,7 +162,8 @@
     var fills = Array.prototype.slice.call(document.querySelectorAll('.phases__fill'));
     var names = Array.prototype.slice.call(document.querySelectorAll('.phases__name'));
     var logo = document.querySelector('.hero__mark');
-    var mark = document.querySelector('.mark');
+    var turnEl = document.querySelector('.mark-turn');
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!canvas) return;
 
     var turns = 0;          // logo quarter turns, one per phase change
@@ -189,7 +190,23 @@
     function onPhase() {
       if (!seenFirst) { seenFirst = true; return; }
       turns += 1;
-      if (mark) mark.style.transform = 'rotate(' + turns * 90 + 'deg)';
+      turnLogo(turns);
+    }
+
+    // Quarter turn with the brand bounce: Easy Ease to 102.5 % (92.25°) at 78 % of the time, then
+    // Easy Ease back. Two plain Easy Ease segments instead of one overshooting cubic-bezier: Safari
+    // only hands curves within 0–1 to Core Animation; an overshooting curve stutters on the main thread.
+    var EASY = 'cubic-bezier(.33, 0, .67, 1)', TURN_MS = 1100;
+    function turnLogo(n) {
+      if (!turnEl) return;
+      var to = n * 90, from = to - 90;
+      turnEl.style.transform = 'rotate(' + to + 'deg)';      // resting state once the animation ends
+      if (still || !turnEl.animate) return;
+      turnEl.animate([
+        { transform: 'rotate(' + from + 'deg)', easing: EASY },
+        { transform: 'rotate(' + (from + 92.25) + 'deg)', offset: .78, easing: EASY },
+        { transform: 'rotate(' + to + 'deg)' }
+      ], { duration: TURN_MS });
     }
 
     var ctx = null;
