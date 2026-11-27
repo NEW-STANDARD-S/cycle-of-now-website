@@ -9,6 +9,8 @@
  *   - Brevo: adds the contact to BREVO_LIST_ID (with double opt-in if BREVO_DOI_TEMPLATE_ID is set).
  * Brevo, when configured, decides success (it sends the emails); otherwise Attio does.
  * A failure in the other service is logged and does not fail the sign-up.
+ * If no service is configured, or the deciding one fails, the sign-up is appended to
+ * waitlist.csv next to .env (outside the web root) instead, so nobody is lost.
  *
  * Settings come from .env, read from the folder above the web root first
  * (outside public_html, never deployed), then from the project root (local dev).
@@ -137,6 +139,46 @@ function to_brevo(array $env, string $email): bool
     return true;
 }
 
+/**
+ * Appends the sign-up to waitlist.csv (email, signed_up_at in UTC), skipping duplicates.
+ * Default location: the folder above the web root, next to .env, so it is never served.
+ * WAITLIST_CSV in .env overrides the path.
+ */
+function save_to_csv(array $env, string $email): bool
+{
+    $file = cfg($env, 'WAITLIST_CSV') ?: dirname(__DIR__, 2) . '/waitlist.csv';
+    $fh = @fopen($file, 'c+');
+    if ($fh === false) {
+        error_log('[waitlist] CSV not writable: ' . $file);
+        return false;
+    }
+    flock($fh, LOCK_EX);
+    $isNew = fstat($fh)['size'] === 0;
+    $needle = strtolower($email);
+    while (!$isNew && ($row = fgetcsv($fh, null, ',', '"', '')) !== false) {
+        if (strtolower(ltrim((string) ($row[0] ?? ''), "'")) === $needle) {
+            flock($fh, LOCK_UN);
+            fclose($fh);
+            return true; // already on the list
+        }
+    }
+    fseek($fh, 0, SEEK_END);
+    if ($isNew) {
+        fputcsv($fh, ['email', 'signed_up_at'], ',', '"', '');
+        @chmod($file, 0600);
+    }
+    // Neutralise spreadsheet formulas (an email may legally start with = + - @)
+    $cell = preg_match('/^[=+\-@]/', $email) ? "'" . $email : $email;
+    $written = fputcsv($fh, [$cell, gmdate('Y-m-d H:i:s')], ',', '"', '') !== false;
+    fflush($fh);
+    flock($fh, LOCK_UN);
+    fclose($fh);
+    if (!$written) {
+        error_log('[waitlist] CSV write failed: ' . $file);
+    }
+    return $written;
+}
+
 /** At most 5 sign-ups per IP in 10 minutes. */
 function rate_limited(): bool
 {
@@ -182,13 +224,19 @@ $env = load_env();
 $useAttio = cfg($env, 'ATTIO_TOKEN') !== '';
 $useBrevo = cfg($env, 'BREVO_API_KEY') !== '';
 
-if (!$useAttio && !$useBrevo) {
-    error_log('[waitlist] no service configured (.env missing ATTIO_TOKEN and BREVO_API_KEY)');
-    respond(503, ['ok' => false, 'error' => 'not_configured']);
+$ok = false;
+if ($useAttio || $useBrevo) {
+    $brevoOk = $useBrevo ? to_brevo($env, $email) : null;
+    $attioOk = $useAttio ? to_attio($env, $email) : null;
+    $ok = $useBrevo ? $brevoOk : $attioOk;
 }
 
-$brevoOk = $useBrevo ? to_brevo($env, $email) : null;
-$attioOk = $useAttio ? to_attio($env, $email) : null;
-$ok = $useBrevo ? $brevoOk : $attioOk;
+// Safety net: if the sign-up didn't reach the main service (none configured yet,
+// or it failed), keep it in the CSV outside the web root so nobody is lost.
+if (!$ok) {
+    if (!save_to_csv($env, $email)) {
+        respond(503, ['ok' => false, 'error' => 'not_saved']);
+    }
+}
 
-respond($ok ? 200 : 502, $ok ? ['ok' => true] : ['ok' => false, 'error' => 'upstream_failed']);
+respond(200, ['ok' => true]);
