@@ -76,11 +76,33 @@ function http_json(string $method, string $url, array $headers, ?array $payload)
     return [$status, is_array($decoded) ? $decoded : ['raw' => $error ?: (string) $raw]];
 }
 
+/**
+ * Writes one line to the PHP error log and to waitlist-errors.log next to waitlist.csv
+ * (outside the web root, readable in Hostinger's File Manager). Email addresses are masked.
+ */
+function waitlist_log(string $line): void
+{
+    $line = (string) preg_replace('/[^\s@"\'<>]+@[^\s@"\'<>]+/', '[email]', $line);
+    error_log('[waitlist] ' . $line);
+    $file = dirname(__DIR__, 2) . '/waitlist-errors.log';
+    if (is_file($file) && filesize($file) > 1_000_000) {
+        @rename($file, $file . '.1');
+    }
+    if (@file_put_contents($file, gmdate('Y-m-d H:i:s') . ' UTC  ' . $line . "\n", FILE_APPEND | LOCK_EX) !== false) {
+        @chmod($file, 0600);
+    }
+}
+
 function log_failure(string $service, int $status, array $body): void
 {
-    // No email address in the log: status and error code only.
-    $code = $body['code'] ?? $body['type'] ?? $body['message'] ?? $body['raw'] ?? '';
-    error_log(sprintf('[waitlist] %s failed: HTTP %d %s', $service, $status, is_string($code) ? substr($code, 0, 200) : ''));
+    // The service's own error code and message, so the cause is readable without guessing.
+    $parts = [];
+    foreach (['code', 'type', 'message', 'raw'] as $key) {
+        if (isset($body[$key]) && is_string($body[$key]) && $body[$key] !== '') {
+            $parts[] = $key . ': ' . $body[$key];
+        }
+    }
+    waitlist_log(sprintf('%s failed: HTTP %d %s', $service, $status, substr(implode(' | ', $parts), 0, 500)));
 }
 
 function to_attio(array $env, string $email): bool
@@ -149,7 +171,7 @@ function save_to_csv(array $env, string $email): bool
     $file = cfg($env, 'WAITLIST_CSV') ?: dirname(__DIR__, 2) . '/waitlist.csv';
     $fh = @fopen($file, 'c+');
     if ($fh === false) {
-        error_log('[waitlist] CSV not writable: ' . $file);
+        waitlist_log('CSV not writable: ' . $file);
         return false;
     }
     flock($fh, LOCK_EX);
@@ -174,7 +196,7 @@ function save_to_csv(array $env, string $email): bool
     flock($fh, LOCK_UN);
     fclose($fh);
     if (!$written) {
-        error_log('[waitlist] CSV write failed: ' . $file);
+        waitlist_log('CSV write failed: ' . $file);
     }
     return $written;
 }

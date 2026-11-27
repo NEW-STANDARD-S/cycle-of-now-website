@@ -36,7 +36,7 @@ old copies of files whose URL doesn't change, so without a new hash visitors can
 
 `api/subscribe.php` reads its settings from `.env` (see `.env.example`). On Hostinger the file goes one
 level **above** `public_html` (e.g. `~/domains/<domain>/.env`), so it is never deployed or served.
-Errors are written to the PHP error log without the email address.
+Errors (with the service's own code and message, email addresses masked) go to `waitlist-errors.log` next to `waitlist.csv`, and to the PHP error log.
 
 If no service is configured yet, or the main one fails, sign-ups are appended to `waitlist.csv` next to
 `.env` (outside `public_html`, never served; duplicates skipped). Import it into Attio once with
