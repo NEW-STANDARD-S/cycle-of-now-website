@@ -11,6 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { versionAssets } from './version-assets.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CONTENT = path.join(ROOT, 'content');
@@ -301,6 +302,8 @@ ${liveCats.length ? `
 
 ${liveItems.map((t) => `- [${t.title}](${abs(t.path)}): ${strip(t.definition)}`).join('\n')}
 ` : ''}`);
+
+versionAssets();
 
 const drafts = [...categories, ...allEntries].filter((i) => !isLive(i)).length;
 console.log(`Built ${categories.length + allEntries.length + 1} pages (${liveItems.length} live, ${drafts} draft) into /${hb.slug}/`);

@@ -23,11 +23,16 @@ assets/fonts/              Marguerite (regular, medium), HAL Timezone
 cycle-handbook/            GEO handbook (generated, see below)
 content/handbook/          handbook content (JSON, edited by hand)
 tools/build-handbook.mjs   writes cycle-handbook/ and sitemap.xml from content/
+tools/version-assets.mjs   adds ?v=<hash> to /assets/ links (CDN cache busting)
 ```
 
 ## Hosting and waiting list
 
 Hostinger pulls `main` from GitHub and puts it live automatically. `.htaccess` hides repo-only files.
+
+**After changing anything in `assets/`, run `node tools/version-assets.mjs`** (the handbook build runs it
+too). It adds a content hash to every `/assets/` link (`style.css?v=1a2b3c4d`). Hostinger's CDN keeps
+old copies of files whose URL doesn't change, so without a new hash visitors can get stale CSS/JS.
 
 `api/subscribe.php` reads its settings from `.env` (see `.env.example`). On Hostinger the file goes one
 level **above** `public_html` (e.g. `~/domains/<domain>/.env`), so it is never deployed or served.
