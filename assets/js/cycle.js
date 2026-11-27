@@ -9,7 +9,7 @@
 
   var COLORS = { plum: '#33152D', pink: '#F87CFE', orange: '#FF7345', green: '#86A73C', blue: '#8593FE' };
   var DAYS = 28;          // length of one cycle
-  var BLEND = 2.5;        // days used to blend into the next phase
+  var BLEND = 2.5;        // days used to blend into a new phase (starts when the previous phase bar is full)
   var OFFSET = 5;         // shifts the "pulse" curve against the phases
   var DURATION = 12;      // seconds per cycle
   var PHASES = [
@@ -57,18 +57,16 @@
   var lerpRgb = function (a, b, t) { return a.map(function (v, i) { return Math.max(0, Math.min(255, lerp(v, b[i], t))); }); };
   var rgb = function (c) { return 'rgb(' + c.map(Math.round).join(',') + ')'; };
 
-  // value of `get(phase)` at day d, blended across phase boundaries
+  // value of `get(phase)` at day d. The transition starts the moment a phase begins, i.e. when
+  // the previous phase bar is full, and runs into the new phase (never before the boundary).
   function blended(d, get, mix) {
     d = wrap(d);
-    for (var i = 0; i < PHASES.length; i++) {
-      var prev = PHASES[(i + PHASES.length - 1) % PHASES.length], cur = PHASES[i];
-      var s = d - cur.start;
-      if (s > DAYS / 2) s -= DAYS;
-      if (s < -14) s += DAYS;
-      var span = Math.min(2 * BLEND, .8 * (prev.end - prev.start));
-      if (s > -span && s <= 0) return mix(get(prev), get(cur), overshoot((s + span) / span));
-    }
-    return get(phaseAt(d));
+    var cur = phaseAt(d), i = PHASES.indexOf(cur);
+    var prev = PHASES[(i + PHASES.length - 1) % PHASES.length];
+    var s = d - cur.start;                                     // days into the current phase
+    var span = Math.min(2 * BLEND, .8 * (cur.end - cur.start)); // short phases (Express) still settle before they end
+    if (s < span) return mix(get(prev), get(cur), overshoot(s / span));
+    return get(cur);
   }
 
   var rowShift = function (rows) { return Math.round(rows) % 2 * .5; };
