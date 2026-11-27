@@ -169,6 +169,7 @@
     var seenFirst = false;
     var lastPhase = null;
     var lastIndex = -1;
+    var lastTint = null;
 
     function paintChrome(index, progress, accent) {
       var tint = accent ? rgb(accent) : '';
@@ -181,7 +182,8 @@
         lastIndex = index;
         names.forEach(function (el, i) { el.toggleAttribute('aria-current', i === index); });
       }
-      if (logo) logo.style.color = tint;
+      // only touch the logo when its colour actually changes (each change repaints it)
+      if (logo && tint !== lastTint) { lastTint = tint; logo.style.color = tint; }
     }
 
     function onPhase() {
@@ -200,7 +202,9 @@
     var day = 0, lastTime = 0;
 
     function resize() {
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // The pattern is soft and its grain scales with the canvas, so 1.5× looks the same as 3×
+      // on a phone while drawing far fewer pixels per frame.
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.max(1, Math.round(canvas.clientWidth * dpr));
       canvas.height = Math.max(1, Math.round(canvas.clientHeight * dpr));
     }

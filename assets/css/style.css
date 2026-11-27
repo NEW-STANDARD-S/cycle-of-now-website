@@ -122,7 +122,8 @@ svg, canvas { display: block; }
   text-align: center;
 }
 .hero__mark { width: 2.5rem; margin-bottom: .25rem; color: var(--off-white); }
-.mark { width: 100%; height: auto; transition: transform 1.1s var(--ease-spring); }
+/* own compositor layer: the turn runs smoothly even while the pattern keeps the main thread busy */
+.mark { display: block; width: 100%; height: auto; transform: rotate(0deg); will-change: transform; backface-visibility: hidden; transition: transform 1.1s var(--ease-spring); }
 @media (prefers-reduced-motion: reduce) {
   .mark { transition-duration: 0s; }
 }
