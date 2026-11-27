@@ -19,7 +19,7 @@ api/subscribe.php          sign-up endpoint: Attio (and Brevo once set up)
 .env.example               settings for the endpoint (real .env lives outside public_html)
 assets/js/cycle.js         shader background, phase bar, logo rotation, accent colour
 assets/js/waitlist.js      waiting-list form states; submit goes through one adapter
-assets/fonts/              Marguerite (regular, medium), HAL Timezone
+assets/fonts/              licensed web fonts (WOFF2 + WOFF): Marguerite Grotesk Regular/Medium, HAL Timezone Regular
 cycle-handbook/            GEO handbook (generated, see below)
 content/handbook/          handbook content (JSON, edited by hand)
 tools/build-handbook.mjs   writes cycle-handbook/ and sitemap.xml from content/
@@ -59,6 +59,8 @@ built with `noindex` and left out of the hub, the JSON-LD and the sitemap.
 ## Open points
 
 - Brevo is not set up yet; the endpoint skips it until `BREVO_API_KEY` is set.
-- Webfont licences for Marguerite and HAL Timezone: check before going public.
+- Fonts: licensed web fonts (Marguerite Grotesk by Charlotte Rohde, HAL Timezone by HAL Typefaces). The
+  web licences cover WOFF/WOFF2 only and are per domain; keep this repo private and the fonts out of
+  public places.
 - Site URL in `content/site.json` is a placeholder until the domain is set.
 - Privacy policy text.

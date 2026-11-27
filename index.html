@@ -7,8 +7,9 @@
   <meta name="description" content="CYCLE OF NOW — an app and store that help you understand your cycle. Join the waiting list.">
   <meta name="theme-color" content="#33152D">
   <link rel="icon" href="/assets/img/favicon.svg?v=4918bbbf" type="image/svg+xml">
-  <link rel="preload" href="/assets/fonts/hal-timezone-regular.otf?v=0fdfe286" as="font" type="font/otf" crossorigin>
-  <link rel="stylesheet" href="/assets/css/style.css?v=75a4ee09">
+  <!-- relative on purpose: must match the url() in style.css exactly (unversioned), or the font loads twice -->
+  <link rel="preload" href="assets/fonts/HALTimezone-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/style.css?v=d88a17cb">
   <script src="/assets/js/cycle.js?v=138b8664" defer></script>
   <script src="/assets/js/waitlist.js?v=fd07c03c" defer></script>
 </head>
