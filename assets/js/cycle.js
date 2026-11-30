@@ -11,7 +11,7 @@
   var DAYS = 28;          // length of one cycle
   var BLEND = 2.5;        // days used to blend into a new phase (starts when the previous phase bar is full)
   var OFFSET = 5;         // shifts the "pulse" curve against the phases
-  var DURATION = 12;      // seconds per cycle
+  var DURATION = 15;      // seconds per cycle
   var PHASES = [
     { id: 'build', start: 0, end: 8, accent: COLORS.pink },
     { id: 'express', start: 8, end: 11, accent: COLORS.orange },
