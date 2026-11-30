@@ -19,8 +19,8 @@
 .crumbs a:hover { color: var(--off-white); }
 .crumbs li + li::before { content: "/"; margin-right: .4em; }
 
-/* Text column sits on the left; ~65 characters per line reads best. */
-.prose { width: 100%; max-width: 65ch; }
+/* Centred text column. */
+.prose { width: 100%; max-width: 900px; margin-inline: auto; }
 .prose { font-family: var(--font-sans); font-size: 1rem; line-height: 1.6; color: rgb(250 250 250 / .88); }
 .prose > * + * { margin-top: 1.25rem; }
 .prose h1, .prose h2, .prose h3 { font-family: var(--font-serif); font-weight: 400; color: var(--off-white); letter-spacing: -.02em; }
