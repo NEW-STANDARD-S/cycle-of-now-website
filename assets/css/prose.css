@@ -3,8 +3,8 @@
 .page {
   display: flex; flex-direction: column; gap: 3rem;
   min-height: 100%;
-  max-width: 44rem; margin-inline: auto;
-  padding: var(--edge) 1.5rem;
+  max-width: 1680px; margin-inline: auto;
+  padding: var(--edge);
 }
 .page__header, .page__footer {
   display: flex; justify-content: space-between; gap: 1rem;
@@ -19,12 +19,15 @@
 .crumbs a:hover { color: var(--off-white); }
 .crumbs li + li::before { content: "/"; margin-right: .4em; }
 
+/* Centred text column. */
+.prose { width: 100%; max-width: 900px; margin-inline: auto; }
 .prose { font-family: var(--font-sans); font-size: 1rem; line-height: 1.6; color: rgb(250 250 250 / .88); }
 .prose > * + * { margin-top: 1.25rem; }
 .prose h1, .prose h2, .prose h3 { font-family: var(--font-serif); font-weight: 400; color: var(--off-white); letter-spacing: -.02em; }
 .prose h1 { font-size: 2.25rem; line-height: 1.05; }
 .prose h2 { margin-top: 2.5rem; font-size: 1.5rem; line-height: 1.15; }
 .prose h3 { font-size: 1.125rem; line-height: 1.25; }
+.prose address { font-style: normal; }
 .prose a { color: var(--off-white); text-decoration: underline; text-underline-offset: 2px; }
 .prose ul, .prose ol { padding-left: 1.25rem; }
 .prose li + li { margin-top: .375rem; }
