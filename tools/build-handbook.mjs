@@ -177,6 +177,7 @@ ${json ? `  <script type="application/ld+json">\n${json}\n  </script>\n` : ''}</
 ${body}
     <footer class="page__footer">
       <a href="/">Back to CYCLE OF NOW</a>
+      <a href="/privacy.html">Privacy</a>
       <a href="https://www.instagram.com/thecycleofnow/" target="_blank" rel="noopener noreferrer">Instagram</a>
     </footer>
   </main>

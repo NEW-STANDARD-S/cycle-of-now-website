@@ -13,7 +13,7 @@ php -S 127.0.0.1:8000
 
 ```
 index.html                 landing page
-privacy.html               privacy policy (placeholder)
+privacy.html               privacy policy
 assets/css/style.css       all styles (tokens at the top)
 api/subscribe.php          sign-up endpoint: Attio (and Brevo once set up)
 .env.example               settings for the endpoint (real .env lives outside public_html)
