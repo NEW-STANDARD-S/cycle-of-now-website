@@ -4,6 +4,18 @@ Options -Indexes
 AddDefaultCharset UTF-8
 
 # ---------------------------------------------------------------------------
+# One address: https://www.cycleofnow.com
+# The bare domain and the temporary Hostinger address redirect there, path and
+# query kept (old double opt-in links still work). Other hosts (localhost) are left alone.
+# ---------------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^cycleofnow\.com(:[0-9]+)?$ [NC,OR]
+  RewriteCond %{HTTP_HOST} \.hostingersite\.com(:[0-9]+)?$ [NC]
+  RewriteRule ^ https://www.cycleofnow.com%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+# ---------------------------------------------------------------------------
 # Keep repo-only files off the web (they are deployed by the Git pull).
 # Answer 404 so nothing hints that they exist.
 # ---------------------------------------------------------------------------

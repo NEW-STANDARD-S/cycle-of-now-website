@@ -55,6 +55,14 @@ function cfg(array $env, string $key): string
     return is_string($value) ? trim($value) : '';
 }
 
+/** The site's public address from content/site.json (one source with the handbook build), with a trailing slash. */
+function site_url(): string
+{
+    $site = json_decode((string) @file_get_contents(dirname(__DIR__) . '/content/site.json'), true);
+    $url = is_array($site) && is_string($site['url'] ?? null) ? $site['url'] : 'https://www.cycleofnow.com';
+    return rtrim($url, '/') . '/';
+}
+
 /** JSON request. Returns [status, decoded body]; status 0 on network error. */
 function http_json(string $method, string $url, array $headers, ?array $payload): array
 {
@@ -145,7 +153,7 @@ function to_brevo(array $env, string $email): bool
             'email' => $email,
             'includeListIds' => [$listId],
             'templateId' => $template,
-            'redirectionUrl' => cfg($env, 'BREVO_DOI_REDIRECT_URL') ?: 'https://' . ($_SERVER['HTTP_HOST'] ?? '') . '/',
+            'redirectionUrl' => cfg($env, 'BREVO_DOI_REDIRECT_URL') ?: site_url(),
         ]);
     } else {
         [$status, $body] = http_json('POST', $base . '/contacts', $auth, [
