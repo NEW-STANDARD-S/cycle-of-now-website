@@ -129,6 +129,7 @@ svg, canvas { display: block; }
 .hero__copy { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
 .hero__headline { font-size: 1.65rem; line-height: 1.05; letter-spacing: -.025em; }
 .hero__intro { max-width: 24rem; font-size: .875rem; line-height: 1.375; color: rgb(250 250 250 / .8); }
+.hero__note { display: block; margin-top: 1em; }
 .hero__waitlist { display: flex; justify-content: center; width: 100%; }
 @media (min-width: 40rem) {
   .hero { gap: 2.5rem; }
