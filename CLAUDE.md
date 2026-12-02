@@ -27,3 +27,14 @@ Later: keep the markup simple so the page can move to Kirby when the full site s
 - Commit in small steps with Conventional Commits (`feat:`, `fix:`, `chore:` …).
 - No secrets in the repo: they go in `.env` (git-ignored); keep a `.env.example`.
 - Hosting and deploys aren't set up yet. Ask before adding any.
+
+## Pull requests
+
+Three people work on this repo, each with their own Claude: Marco (`@marcotiberio`), Max (`@mxmlnmrchr`) and Louis (`@louisnewstandards`). Marco reviews and approves every PR.
+
+- Never commit or push to `main`. Start every change on a new branch from an up-to-date `main` (`feat/…`, `fix/…`, `chore/…`).
+- Open a pull request, fill in `.github/pull_request_template.md` and request a review from `@marcotiberio` (`gh pr create --reviewer marcotiberio`).
+- Never merge a pull request, never approve one, and never enable auto-merge. Marco merges.
+- Never change the repository's rulesets, branch settings, collaborators or `.github/CODEOWNERS`.
+- After review comments, push new commits to the same branch; don't force-push over a branch someone else has reviewed.
+- This repo is public: nothing private goes in commits, PRs or comments (secrets, client data, sign-up emails).
